@@ -25,7 +25,7 @@ claude plugin install lean@lean-claude
 
 Then open a new Claude Code session and type `/lean:setup`.
 
-**Not using a terminal?** Download this repo as a zip (Code, then Download ZIP), unzip it and open `START-HERE.html`. It covers the desktop app, daily habits, normal Claude chat and fixes for common problems.
+**Not using a terminal?** Get the zip from [gymbuddyindia.com/work/lean-claude](https://gymbuddyindia.com/work/lean-claude), unzip it and open `START-HERE.html`. It covers the desktop app, daily habits, normal Claude chat and fixes for common problems.
 
 ## Every day
 
