@@ -14,9 +14,11 @@ set "CLAUDE=%CLAUDE_CODE_EXECPATH%"
 :found
 xcopy "%SRC%.claude-plugin" "%DEST%\.claude-plugin\" /E /I /Y /Q >nul || goto failed
 xcopy "%SRC%plugins" "%DEST%\plugins\" /E /I /Y /Q >nul || goto failed
+rem The guard version that needs no Node.js.
+copy /Y "%DEST%\plugins\lean\hooks\no-node\windows.json" "%DEST%\plugins\lean\hooks\hooks.json" >nul || goto failed
 call "%CLAUDE%" plugin marketplace add "%DEST%" || goto failed
 call "%CLAUDE%" plugin install lean@lean-claude || goto failed
-where node >nul 2>&1 || echo NOTE: Node.js is missing. Install it from https://nodejs.org or the long-session guard cannot run.
+call "%CLAUDE%" plugin update lean@lean-claude || goto failed
 echo.
 echo Installed. Open a NEW Claude Code session and type:  /lean:setup
 if not defined LEAN_NO_PAUSE pause

@@ -20,7 +20,7 @@ Rules for this run:
 ## 1. Look
 
 - `claude --version`. If `claude` is not on the PATH, use the program at `$CLAUDE_CODE_EXECPATH`.
-- `node --version`. The long-session guard needs Node.js. If it is missing, say the guard will show an error on each message until Node.js is installed from nodejs.org, and that everything else works. Offer to switch the plugin off until then.
+- Look at `${CLAUDE_PLUGIN_ROOT}/hooks/hooks.json`. Only if its command is `node` does the long-session guard need Node.js: then run `node --version`. If that fails, say the guard will show an error on each message until Node.js is installed from nodejs.org, and that everything else works. Offer to switch the plugin off until then.
 - `~/.claude/settings.json`, and `.claude/settings.json` plus `.claude/settings.local.json` in this folder.
 - Size in lines and words of `~/.claude/CLAUDE.md`, this folder's `CLAUDE.md`, and any files they import with `@`.
 - `claude mcp list` and `claude plugin list`.

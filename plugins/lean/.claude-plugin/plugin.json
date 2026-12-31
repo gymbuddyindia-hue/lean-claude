@@ -1,6 +1,6 @@
 {
   "name": "lean",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Long-session guard, save and resume, and a guided setup that trims waste without lowering quality.",
   "author": {
     "name": "GymBuddy India Software Studio",

@@ -16,14 +16,30 @@ Every message re-sends the whole conversation, so long sessions drain a plan fas
 
 ## Install
 
-You need [Claude Code](https://claude.com/product/claude-code) and [Node.js](https://nodejs.org) (the guard runs on it).
+Paste one line. You need a paid Claude plan. If Claude Code is missing, the line installs it.
+
+Windows, in PowerShell:
+
+```
+irm https://gymbuddyindia.com/lean.ps1 | iex
+```
+
+Mac or Linux, in Terminal:
+
+```
+curl -fsSL https://gymbuddyindia.com/lean.sh | sh
+```
+
+It lists what it will do and asks once. Then it adds the plugin, puts a short block of working rules in your `CLAUDE.md` and switches off two small extras in `settings.json`. It keeps a dated copy of each of those files before it changes them. Read it first if you like: [`get.ps1`](get.ps1), [`get.sh`](get.sh).
+
+Open a new Claude Code session and it is on. `/lean:setup` is optional: it looks for connectors and plugins you do not use.
+
+**Prefer Claude Code's own commands?** This way needs [Node.js](https://nodejs.org), which the guard then runs on, and `/lean:setup` once afterwards for the rules and settings.
 
 ```
 claude plugin marketplace add gymbuddyindia-hue/lean-claude
 claude plugin install lean@lean-claude
 ```
-
-Then open a new Claude Code session and type `/lean:setup`.
 
 **Not using a terminal?** Get the zip from [gymbuddyindia.com/work/lean-claude](https://gymbuddyindia.com/work/lean-claude), unzip it and open `START-HERE.html`. It covers the desktop app, daily habits, normal Claude chat and fixes for common problems.
 
@@ -35,14 +51,14 @@ Then open a new Claude Code session and type `/lean:setup`.
 
 ## Update or remove
 
-If you installed with the two commands above:
+If you pasted the one line, paste it again to update. If you used the two plugin commands:
 
 ```
 claude plugin marketplace update lean-claude
 claude plugin update lean@lean-claude
 ```
 
-To remove it, run `claude plugin uninstall lean@lean-claude`, then delete the block between `lean:start` and `lean:end` in `~/.claude/CLAUDE.md` if setup added it.
+To remove it, run `claude plugin uninstall lean@lean-claude`, then delete the block between `lean:start` and `lean:end` in `~/.claude/CLAUDE.md` if it is there.
 
 ## Settings
 
@@ -56,12 +72,12 @@ Set these in the `env` block of `~/.claude/settings.json` to move the reminders:
 ## Honest limits
 
 - We have not measured how much it saves. That depends on how you work, so there is no percentage here.
-- Tested on Windows, plus the shell installer in Git Bash. Not yet tested on a real Mac or Linux computer.
+- Tested on Windows, plus the shell scripts in Git Bash. Not yet tested on a real Mac or Linux computer.
 - The guard and commands work in Claude Code only. The guide has separate tips for normal Claude chat.
 
 ## Privacy
 
-The guard reads the size of the current session from Claude Code's own log on your computer. It sends nothing anywhere. It is one short file: [`guard.js`](plugins/lean/hooks/guard.js).
+The guard reads the size of the current session from Claude Code's own log on your computer. It sends nothing anywhere. It is one short file, in three versions: [`guard.ps1`](plugins/lean/hooks/no-node/guard.ps1) for Windows, [`guard.sh`](plugins/lean/hooks/no-node/guard.sh) for Mac and Linux, and [`guard.js`](plugins/lean/hooks/guard.js) for the plugin commands.
 
 ## Licence
 

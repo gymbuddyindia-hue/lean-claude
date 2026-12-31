@@ -13,8 +13,10 @@ if [ "$SRC" != "$DEST" ]; then
   mkdir -p "$DEST"
   cp -R "$SRC/.claude-plugin" "$SRC/plugins" "$DEST/"
 fi
+# The guard version that needs no Node.js.
+cp "$DEST/plugins/lean/hooks/no-node/unix.json" "$DEST/plugins/lean/hooks/hooks.json"
 "$CLAUDE" plugin marketplace add "$DEST"
 "$CLAUDE" plugin install lean@lean-claude
-command -v node >/dev/null 2>&1 || echo "NOTE: Node.js is missing. Install it from https://nodejs.org or the long-session guard cannot run."
+"$CLAUDE" plugin update lean@lean-claude
 echo
 echo "Installed. Open a NEW Claude Code session and type:  /lean:setup"
