@@ -62,8 +62,9 @@ main() {
 
   printf '\nWorking rules\n'
   file=$CFG/CLAUDE.md
+  # BINMODE keeps Windows line endings as they are in Git Bash; other systems ignore it.
   if [ -f "$file" ] && grep -q '<!-- lean:start' "$file" && grep -q '<!-- lean:end -->' "$file"; then
-    awk -v rules="$LEAN/rules.md" '
+    awk -v BINMODE=3 -v rules="$LEAN/rules.md" '
       /<!-- lean:start/ && !done { while ((getline line < rules) > 0) print line; skip = 1; done = 1 }
       !skip { print }
       /<!-- lean:end -->/ { skip = 0 }' "$file" > "$TMP"
@@ -85,7 +86,7 @@ $add}"
   elif [ ! -s "$file" ] || [ "$(tr -d ' \t\r\n' < "$file")" = '{}' ]; then printf '{\n%s\n}\n' "$add" > "$TMP"; cat "$TMP" > "$file"; echo '  Done.'
   # Claude Code lists the plugin here only if it could read the file, so this also skips broken JSON.
   elif has "$file" lean@lean-claude && [ "$(tr -d ' \t\r\n' < "$file" | cut -c1-2)" = '{"' ]; then
-    ADD=$add awk '!done && (i = index($0, "{")) { print substr($0, 1, i); print ENVIRON["ADD"] ","; $0 = substr($0, i + 1); done = 1; if ($0 ~ /^[ \t\r]*$/) next } { print }' "$file" > "$TMP"
+    ADD=$add awk -v BINMODE=3 '!done && (i = index($0, "{")) { print substr($0, 1, i); print ENVIRON["ADD"] ","; $0 = substr($0, i + 1); done = 1; if ($0 ~ /^[ \t\r]*$/) next } { print }' "$file" > "$TMP"
     cat "$TMP" > "$file"; echo '  Done.'
   else echo '  settings.json is not plain JSON, so it was left alone.'; fi
 
