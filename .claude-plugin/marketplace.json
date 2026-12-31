@@ -1,0 +1,15 @@
+{
+  "name": "lean-claude",
+  "description": "Get more out of a Claude plan without losing quality.",
+  "owner": {
+    "name": "GymBuddy India Software Studio",
+    "url": "https://gymbuddyindia.com/work"
+  },
+  "plugins": [
+    {
+      "name": "lean",
+      "source": "./plugins/lean",
+      "description": "Long-session guard, save and resume, and a guided setup that trims waste without lowering quality."
+    }
+  ]
+}

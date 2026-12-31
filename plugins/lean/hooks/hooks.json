@@ -1,0 +1,17 @@
+{
+  "description": "Says when a session has grown expensive to continue. Never blocks a prompt.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/guard.js"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
